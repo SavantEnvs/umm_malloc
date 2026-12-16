@@ -1,0 +1,11 @@
+project: savantenvs/umm_malloc
+target: fuzz_umm_poison
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_umm_poison/testsuite
+
+cmds:
+  - cmd: /mayhem/build/fuzz_umm_poison
+    libfuzzer: true
+    timeout: 5
